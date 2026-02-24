@@ -1,0 +1,130 @@
+:root {
+  color-scheme: light;
+  --bg: radial-gradient(circle at top, #f6f8fb 0%, #e9eef7 45%, #dde5f2 100%);
+  --panel-bg: rgba(255, 255, 255, 0.7);
+  --text: #111827;
+  --muted: #4b5563;
+  --border: rgba(17, 24, 39, 0.08);
+  --button-bg: rgba(255, 255, 255, 0.8);
+  --button-hover: rgba(255, 255, 255, 0.95);
+  --shadow: 0 24px 70px rgba(15, 23, 42, 0.12);
+}
+
+body[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: radial-gradient(circle at top, #1d2433 0%, #111827 45%, #090d14 100%);
+  --panel-bg: rgba(17, 24, 39, 0.58);
+  --text: #f9fafb;
+  --muted: #cbd5e1;
+  --border: rgba(248, 250, 252, 0.1);
+  --button-bg: rgba(31, 41, 55, 0.65);
+  --button-hover: rgba(51, 65, 85, 0.85);
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
+}
+
+.clock-app {
+  width: min(92vw, 980px);
+  padding: 24px;
+}
+
+.clock-panel {
+  border: 1px solid var(--border);
+  background: var(--panel-bg);
+  backdrop-filter: blur(12px);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  padding: clamp(24px, 5vw, 48px);
+  text-align: center;
+}
+
+.timezone-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(14px, 2vw, 18px);
+  letter-spacing: 0.08em;
+}
+
+.time {
+  margin: 12px 0 8px;
+  font-size: clamp(48px, 13vw, 144px);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.date {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(18px, 2.8vw, 28px);
+  font-variant-numeric: tabular-nums;
+}
+
+.controls {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.control-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--button-bg);
+  color: var(--text);
+  padding: 12px 16px;
+  min-width: 146px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 120ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+
+.control-btn:hover {
+  background: var(--button-hover);
+  transform: translateY(-1px);
+}
+
+.control-btn:active {
+  transform: translateY(0);
+}
+
+.control-btn:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+@media (max-width: 520px) {
+  .clock-app {
+    padding: 16px;
+  }
+
+  .controls {
+    gap: 10px;
+  }
+
+  .control-btn {
+    width: 100%;
+    min-width: 0;
+  }
+}

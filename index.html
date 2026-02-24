@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>台灣時間時鐘</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="clock-app" aria-label="台灣時間時鐘">
+    <section class="clock-panel" aria-live="polite">
+      <p class="timezone-label">Asia/Taipei</p>
+      <h1 id="time" class="time" aria-label="目前時間">--:--:--</h1>
+      <p id="date" class="date" aria-label="目前日期">----</p>
+    </section>
+
+    <nav class="controls" aria-label="時鐘控制">
+      <button id="themeToggle" type="button" class="control-btn">深色模式</button>
+      <button id="formatToggle" type="button" class="control-btn">24 小時制</button>
+      <button id="fullscreenToggle" type="button" class="control-btn">全螢幕</button>
+    </nav>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
