@@ -18,12 +18,30 @@ const state = {
   hour12: loadHourFormatPreference(),
 };
 
+const formatters = {
+  time: new Intl.DateTimeFormat("zh-TW", {
+    timeZone: TAIPEI_TIMEZONE,
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: state.hour12,
+  }),
+  date: new Intl.DateTimeFormat("zh-TW", {
+    timeZone: TAIPEI_TIMEZONE,
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    weekday: "long",
+  }),
+};
+
+let clockTimerId = null;
+
 applyTheme(state.theme);
 updateThemeButtonLabel();
 updateFormatButtonLabel();
 updateFullscreenButtonLabel();
-updateClock();
-setInterval(updateClock, 1000);
+syncClock();
 
 elements.themeToggle.addEventListener("click", () => {
   state.theme = state.theme === "dark" ? "light" : "dark";
@@ -35,8 +53,9 @@ elements.themeToggle.addEventListener("click", () => {
 elements.formatToggle.addEventListener("click", () => {
   state.hour12 = !state.hour12;
   localStorage.setItem(STORAGE_KEYS.hourFormat, state.hour12 ? "12" : "24");
+  formatters.time = createTimeFormatter();
   updateFormatButtonLabel();
-  updateClock();
+  syncClock();
 });
 
 elements.fullscreenToggle.addEventListener("click", async () => {
@@ -54,28 +73,38 @@ elements.fullscreenToggle.addEventListener("click", async () => {
 });
 
 document.addEventListener("fullscreenchange", updateFullscreenButtonLabel);
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") {
+    syncClock();
+  }
+});
 
 function updateClock() {
   const now = new Date();
+  elements.time.textContent = formatters.time.format(now);
+  elements.date.textContent = formatters.date.format(now);
+}
 
-  const timeFormatter = new Intl.DateTimeFormat("zh-TW", {
+function syncClock() {
+  window.clearTimeout(clockTimerId);
+  updateClock();
+  scheduleNextTick();
+}
+
+function scheduleNextTick() {
+  const now = Date.now();
+  const delay = 1000 - (now % 1000) || 1000;
+  clockTimerId = window.setTimeout(syncClock, delay);
+}
+
+function createTimeFormatter() {
+  return new Intl.DateTimeFormat("zh-TW", {
     timeZone: TAIPEI_TIMEZONE,
     hour: "2-digit",
     minute: "2-digit",
     second: "2-digit",
     hour12: state.hour12,
   });
-
-  const dateFormatter = new Intl.DateTimeFormat("zh-TW", {
-    timeZone: TAIPEI_TIMEZONE,
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-    weekday: "long",
-  });
-
-  elements.time.textContent = timeFormatter.format(now);
-  elements.date.textContent = dateFormatter.format(now);
 }
 
 function applyTheme(theme) {
